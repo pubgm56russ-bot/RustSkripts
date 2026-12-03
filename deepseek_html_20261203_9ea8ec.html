@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой сайт</title>
+    <style>
+        /* Reset and basics */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #0d1117; color: #c9d1d9; }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 0 20px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #8b949e;
+            padding: 15px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn:hover { color: #c9d1d9; }
+        .tab-btn.active {
+            color: #58a6ff;
+            border-bottom: 2px solid #58a6ff;
+            font-weight: bold;
+        }
+
+        /* Content */
+        .content { padding: 40px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { margin-bottom: 20px; font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <div class="navbar">
+        <button class="tab-btn active" onclick="openTab('scripts')">Скрипты</button>
+        <button class="tab-btn" onclick="openTab('maps')">Карты</button>
+    </div>
+
+    <!-- Контент -->
+    <div class="content">
+        <!-- Вкладка Скрипты -->
+        <div id="scripts" class="tab-content active">
+            <h1>Скрипты</h1>
+            <p>Здесь будут ваши скрипты.</p>
+        </div>
+
+        <!-- Вкладка Карты -->
+        <div id="maps" class="tab-content">
+            <h1>Карты</h1>
+            <p>Здесь будут ваши карты.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            // Скрыть все вкладки
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+
+            // Убрать активный класс у кнопок
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+
+            // Показать нужную вкладку
+            document.getElementById(tabName).classList.add('active');
+
+            // Сделать кнопку активной
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
